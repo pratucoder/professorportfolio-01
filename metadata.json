@@ -1,0 +1,6 @@
+{
+  "name": "Julian Vance — Academic Portfolio",
+  "description": "Interactive research archive, monograph gallery, citation chronology, and teaching studio for Dr. Julian Vance, Professor of Computational Architecture and Living Materials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

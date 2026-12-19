@@ -1,0 +1,444 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --canvas: #f2f4f7;
+  --surface: #fafbfd;
+  --surface-subtle: #e9edf2;
+  --border-hairline: #dce2ea;
+  --ink-primary: #1b2330;
+  --ink-secondary: #4e5a6b;
+  --ink-muted: #5d6a7c;
+  --accent: #2c4f82;
+  --accent-hover: #213e68;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2e8f2;
+}
+
+.dark {
+  --canvas: #0f1218;
+  --surface: #171c24;
+  --surface-subtle: #1e2530;
+  --border-hairline: #27303d;
+  --ink-primary: #edf0f5;
+  --ink-secondary: #a6b1c2;
+  --ink-muted: #8b96a8;
+  --accent: #7ba4e8;
+  --accent-hover: #96b8ee;
+  --accent-ink: #0f1218;
+  --accent-soft: #1e2a3c;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink-primary);
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: clip;
+}
+
+.dark body {
+  letter-spacing: 0.008em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marquee section ribbon */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Circular Portrait Multi-Layer Animations */
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orbit-fast {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-sweep {
+  0% {
+    transform: rotate(0deg);
+    stroke-dashoffset: 220;
+  }
+  50% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    transform: rotate(360deg);
+    stroke-dashoffset: 220;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.76);
+    opacity: 0.52;
+  }
+  70% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes orbit-wobble {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.03);
+  }
+}
+
+@keyframes badge-float-a {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-7px) translateX(3px);
+  }
+}
+
+@keyframes badge-float-b {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(6px) translateX(-3px);
+  }
+}
+
+@keyframes particle-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes morph-ring {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.045);
+    opacity: 0.24;
+  }
+}
+
+.animate-orbit-slow {
+  transform-origin: center;
+  animation: orbit-slow 46s linear infinite;
+}
+
+.animate-orbit-reverse {
+  transform-origin: center;
+  animation: orbit-reverse 32s linear infinite;
+}
+
+.animate-orbit-fast {
+  transform-origin: center;
+  animation: orbit-fast 16s linear infinite;
+}
+
+.animate-orbit-sweep {
+  transform-origin: center;
+  animation: orbit-sweep 9s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  transform-origin: center;
+  animation: pulse-ring 4.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pulse-ring-delay-1 {
+  transform-origin: center;
+  animation: pulse-ring 4.2s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+}
+
+.animate-pulse-ring-delay-2 {
+  transform-origin: center;
+  animation: pulse-ring 4.2s cubic-bezier(0.16, 1, 0.3, 1) 2.8s infinite;
+}
+
+.animate-badge-float-a {
+  animation: badge-float-a 6.2s ease-in-out infinite;
+}
+
+.animate-badge-float-b {
+  animation: badge-float-b 7.4s ease-in-out infinite;
+}
+
+.animate-particle-twinkle {
+  transform-origin: center;
+  animation: particle-twinkle 3.2s ease-in-out infinite;
+}
+
+.animate-morph-ring {
+  animation: morph-ring 18s ease-in-out infinite;
+}
+
+/* Soft floating elevation drift for circular portrait frame */
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 7s ease-in-out infinite;
+}
+
+/* Pause or accelerate cleanly on interactive portrait hover */
+.portrait-stage:hover .animate-orbit-fast {
+  animation-duration: 9s;
+}
+
+.portrait-stage:hover .animate-orbit-reverse {
+  animation-duration: 18s;
+}
+
+/* Subtle entrance reveal animations (compositor only) */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-enter 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-enter-delayed {
+  animation: hero-enter 720ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-panel-enter {
+  animation: panel-enter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle diagonal sheen sweep on hover (pure transform, compositor-only) */
+.sheen-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    color-mix(in srgb, var(--accent) 12%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheen-card:hover::after {
+  transform: translateX(120%);
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Audio equalizer bars pulse animation */
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1.15);
+  }
+}
+
+.sound-bars-active span:nth-child(1) {
+  animation: eq-bounce 320ms ease-in-out 2;
+  transform-origin: bottom;
+}
+
+.sound-bars-active span:nth-child(2) {
+  animation: eq-bounce 360ms ease-in-out 60ms 2;
+  transform-origin: bottom;
+}
+
+.sound-bars-active span:nth-child(3) {
+  animation: eq-bounce 300ms ease-in-out 110ms 2;
+  transform-origin: bottom;
+}
+
+/* Custom calm range slider styling */
+input[type="range"].eng-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--border-hairline);
+  outline: none;
+}
+
+input[type="range"].eng-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--surface);
+  transition: transform 140ms ease;
+}
+
+input[type="range"].eng-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].eng-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-orbit-fast,
+  .animate-orbit-sweep,
+  .animate-pulse-ring,
+  .animate-pulse-ring-delay-1,
+  .animate-pulse-ring-delay-2,
+  .animate-badge-float-a,
+  .animate-badge-float-b,
+  .animate-particle-twinkle,
+  .animate-morph-ring,
+  .animate-float-gentle,
+  .animate-hero-enter,
+  .animate-hero-enter-delayed,
+  .animate-panel-enter,
+  .sound-bars-active span {
+    animation: none !important;
+  }
+  .sheen-card::after {
+    display: none !important;
+  }
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
